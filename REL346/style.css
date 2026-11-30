@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background-color: #f4ddad;
+  color: #040a0f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.game-container {
+  background-color: #efc8e1;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.4);
+  max-width: 600px;
+  width: 100%;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #000000;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e8f0e9;
+  padding-bottom: 8px;
+}
+
+.scene-visual {
+  background-color: #36475c;
+  height: 160px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #cbd5e0;
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 12px;
+}
+
+/* ルートごとのビジュアル背景色の差別化 */
+.visual-route-a {
+  background: linear-gradient(135deg, #2fcdf4, #c5cdcf);
+  color: #ffffff;
+}
+
+.visual-route-b {
+  background: linear-gradient(135deg, #997063, #d06764);
+  color: #ffffff;
+}
+
+.story-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  min-height: 100px;
+  margin-bottom: 24px;
+}
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  text-align: left;
+  text-decoration: none;
+  background-color: #c9f571;
+  color: #080808;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.choice-btn:hover {
+  background-color: #df802e;
+  transform: translateY(-1px);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #050505;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}

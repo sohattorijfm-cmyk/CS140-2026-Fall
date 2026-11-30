@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route A: Missionary Side</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="game-container">
+    <div class="header">
+      <span>Route A: Missionary Side</span>
+      <span id="score-label">Heart Connection: 0</span>
+    </div>
+    
+    <div id="scene-visual" class="scene-visual visual-route-a">1901: Port Town of Yokohama</div>
+    
+    <div id="story-text" class="story-text"></div>
+    <div id="choices-container"></div>
+
+    <a href="index.html" class="back-link">← Back to Route Selection</a>
+  </div>
+</div>
+
+<script>
+  let trustScore = 0;
+
+  const scenes = {
+    A_1: {
+      visual: "1901: Port Town of Yokohama",
+      text: "You stand in Japan, a land of unfamiliar language and customs. People watch from a distance. When a young man finally stops to listen, how do you approach him?",
+      choices: [
+        { text: "Listen first to his background and his family's feelings", next: "A_2", score: 2 },
+        { text: "Push forward quickly with doctrine and logical arguments", next: "A_2", score: 0 }
+      ]
+    },
+    A_2: {
+      visual: "Veranda at Dusk",
+      text: "The young man asks nervously, \"Doesn't your teaching conflict with the Japanese spirit of honoring our ancestors?\"",
+      choices: [
+        { text: "Empathize with his devotion to family and explore the answer together", next: "A_end", score: 2 },
+        { text: "Insist that all old traditions must be left behind", next: "A_end", score: 0 }
+      ]
+    },
+    A_end: {
+      visual: "Route A: Ending",
+      text: () => trustScore >= 3 
+        ? "[Good Fruit] Your patience and empathy opened the young man's heart, building a bridge of genuine trust. (Score: " + trustScore + ")"
+        : "[Missed Connection] Your words were heard, yet hearts remained distant. You learned the importance of understanding another's culture first. (Score: " + trustScore + ")",
+      choices: [
+        { text: "Play Route A again", next: "A_1", reset: true },
+        { text: "Play the other perspective (Route B)", href: "route-b.html" }
+      ]
+    }
+  };
+
+  function renderScene(sceneId) {
+    const scene = scenes[sceneId];
+    document.getElementById("scene-visual").textContent = scene.visual;
+    document.getElementById("score-label").textContent = "Heart Connection: " + trustScore;
+
+    const textContent = typeof scene.text === "function" ? scene.text() : scene.text;
+    document.getElementById("story-text").textContent = textContent;
+
+    const choicesContainer = document.getElementById("choices-container");
+    choicesContainer.innerHTML = "";
+
+    scene.choices.forEach(choice => {
+      if (choice.href) {
+        const link = document.createElement("a");
+        link.className = "choice-btn";
+        link.href = choice.href;
+        link.textContent = choice.text;
+        choicesContainer.appendChild(link);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = choice.text;
+        btn.onclick = () => {
+          if (choice.reset) trustScore = 0;
+          else trustScore += (choice.score || 0);
+          renderScene(choice.next);
+        };
+        choicesContainer.appendChild(btn);
+      }
+    });
+  }
+
+  renderScene("A_1");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route B: Receiving Side</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="game-container">
+    <div class="header">
+      <span>Route B: Receiving Side</span>
+      <span id="score-label">Heart Connection: 0</span>
+    </div>
+    
+    <div id="scene-visual" class="scene-visual visual-route-b">A Quiet Room</div>
+    
+    <div id="story-text" class="story-text"></div>
+    <div id="choices-container"></div>
+
+    <a href="index.html" class="back-link">← Back to Route Selection</a>
+  </div>
+</div>
+
+<script>
+  let trustScore = 0;
+
+  const scenes = {
+    B_1: {
+      visual: "A Quiet Room",
+      text: "A friend shared a book and message with you. Part of it resonates deeply, yet worries about your family and what others might think hold you back.",
+      choices: [
+        { text: "Pray and try to find out for yourself", next: "B_2", score: 2 },
+        { text: "Step back out of fear and concern for others' opinions", next: "B_2", score: 0 }
+      ]
+    },
+    B_2: {
+      visual: "Sunday Morning",
+      text: "The morning of the church meeting arrives. Between family duties and invitations from friends, taking that first step feels daunting.",
+      choices: [
+        { text: "Take a small step of faith and go see for yourself", next: "B_end", score: 2 },
+        { text: "Put it off and tell yourself, \"Maybe next time\"", next: "B_end", score: 0 }
+      ]
+    },
+    B_end: {
+      visual: "Route B: Ending",
+      text: () => trustScore >= 3
+        ? "[A New Light] Choosing to seek the truth for yourself turned quiet hesitation into lasting conviction. (Score: " + trustScore + ")"
+        : "[A Moment to Pause] You couldn't take the step today, yet the seed planted in your heart quietly remains. (Score: " + trustScore + ")",
+      choices: [
+        { text: "Play Route B again", next: "B_1", reset: true },
+        { text: "Play the other perspective (Route A)", href: "route-a.html" }
+      ]
+    }
+  };
+
+  function renderScene(sceneId) {
+    const scene = scenes[sceneId];
+    document.getElementById("scene-visual").textContent = scene.visual;
+    document.getElementById("score-label").textContent = "Heart Connection: " + trustScore;
+
+    const textContent = typeof scene.text === "function" ? scene.text() : scene.text;
+    document.getElementById("story-text").textContent = textContent;
+
+    const choicesContainer = document.getElementById("choices-container");
+    choicesContainer.innerHTML = "";
+
+    scene.choices.forEach(choice => {
+      if (choice.href) {
+        const link = document.createElement("a");
+        link.className = "choice-btn";
+        link.href = choice.href;
+        link.textContent = choice.text;
+        choicesContainer.appendChild(link);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = choice.text;
+        btn.onclick = () => {
+          if (choice.reset) trustScore = 0;
+          else trustScore += (choice.score || 0);
+          renderScene(choice.next);
+        };
+        choicesContainer.appendChild(btn);
+      }
+    });
+  }
+
+  renderScene("B_1");
+</script>
+
+</body>
+</html>

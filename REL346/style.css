@@ -8,44 +8,61 @@ body {
   font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
   background-color: #f4ddad;
   color: #040a0f;
+  line-height: 1.7;
   min-height: 100vh;
-  padding: 16px;
 }
 
-/* --- 冒頭：聖句プロローグセクション（index.html） --- */
+.page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.main-container {
+  max-width: 920px;
+}
+
+/* セクション同士の均等な余白 */
+.scripture-section,
+.history-section,
+.talk-bridge-section,
+.game-select-section {
+  margin-bottom: 36px;
+}
+
+/* --- 1. 聖句プロローグ --- */
 .scripture-section {
-  background: linear-gradient(135deg, #fff9eb, #fce7f3);
+  background: linear-gradient(135deg, #fffaf0, #fce7f3);
   border-top: 4px solid #df802e;
   border-bottom: 1px solid #d6b8c9;
   border-radius: 12px;
-  padding: 32px 28px;
+  padding: 28px 28px;
   text-align: center;
-  box-shadow: 0 8px 20px rgba(177, 66, 66, 0.16);
+  box-shadow: 0 6px 18px rgba(177, 66, 66, 0.14);
 }
 
 .scripture-quote {
   font-family: "Georgia", "Times New Roman", serif;
   font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.8;
+  font-size: 1.08rem;
+  line-height: 1.85;
   color: #040a0f;
-  max-width: 760px;
-  margin: 0 auto 14px auto;
+  max-width: 740px;
+  margin: 0 auto 12px auto;
 }
 
 .scripture-ref {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: bold;
   letter-spacing: 0.08em;
   color: #9c4221;
 }
 
-/* --- 歴史紹介セクション（index.html） --- */
+/* --- 2. 歴史セクション --- */
 .history-section {
   background-color: #efc8e1;
   border-radius: 12px;
-  padding: 32px;
-  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.25);
+  padding: 28px 28px;
+  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.22);
   color: #040a0f;
 }
 
@@ -58,24 +75,25 @@ body {
   letter-spacing: 0.08em;
   padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .history-title {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: bold;
-  margin-bottom: 16px;
+  line-height: 1.35;
+  margin-bottom: 12px;
   color: #040a0f;
 }
 
 .history-lead {
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.75;
   color: #1a202c;
   margin-bottom: 24px;
 }
 
-/* 歴史セクション内の画像ギャラリー */
+/* 写真カード：写真が切れないように全体表示 */
 .history-figure {
   background-color: #fffaf0;
   border: 1px solid #d6a5c4;
@@ -88,68 +106,110 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+.history-img-box {
+  background-color: #262e38;
+  height: 250px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .history-img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  object-position: center top;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* 写真全体を見せる */
   display: block;
 }
 
 .history-caption {
-  padding: 12px 14px;
-  font-size: 0.85rem;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #1a202c;
-  line-height: 1.5;
   flex-grow: 1;
 }
 
-/* 年表ボックス */
+/* 年表（history.html用） */
 .timeline-box {
   background-color: #fffaf0;
   border-left: 4px solid #36475c;
   border-radius: 8px;
-  padding: 16px 20px;
+  padding: 18px 20px;
 }
 
 .timeline-item {
   display: flex;
   flex-direction: column;
-  margin-bottom: 12px;
+  gap: 4px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #e2d5c5;
 }
 
 .timeline-item:last-child {
+  padding-bottom: 0;
   margin-bottom: 0;
+  border-bottom: none;
 }
 
 @media (min-width: 576px) {
   .timeline-item {
     flex-direction: row;
     align-items: baseline;
+    gap: 20px;
   }
 }
 
 .timeline-item .year {
   font-weight: bold;
   color: #2b6cb0;
-  min-width: 125px;
-  margin-bottom: 4px;
+  flex: 0 0 155px; /* 幅を固定して説明文としっかり離す */
+  font-size: 0.92rem;
 }
 
 .timeline-item .desc {
   color: #040a0f;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.65;
+  flex: 1;
 }
 
-/* --- 歴史とゲームの間の説話リンクセクション（index.html） --- */
+.history-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.secondary-link-btn {
+  display: inline-block;
+  padding: 11px 18px;
+  background-color: #36475c;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.secondary-link-btn:hover {
+  background-color: #243140;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* --- 3. 説話リンクセクション --- */
 .talk-bridge-section {
   background-color: #fffaf0;
   border: 1px solid #e2c08d;
   border-left: 4px solid #38a169;
   border-radius: 12px;
   padding: 24px 28px;
-  box-shadow: 0 6px 18px rgba(177, 66, 66, 0.16);
+  box-shadow: 0 6px 18px rgba(177, 66, 66, 0.14);
   color: #040a0f;
 }
 
@@ -159,18 +219,19 @@ body {
   font-weight: bold;
   letter-spacing: 0.08em;
   color: #276749;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .talk-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: bold;
+  line-height: 1.4;
   color: #040a0f;
   margin-bottom: 4px;
 }
 
 .talk-author {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #4a5568;
   margin-bottom: 12px;
 }
@@ -179,7 +240,7 @@ body {
   font-size: 0.95rem;
   line-height: 1.65;
   color: #1a202c;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .talk-link-btn {
@@ -203,9 +264,10 @@ body {
 .section-divider {
   border-color: #b7791f;
   opacity: 0.35;
+  margin: 32px 0;
 }
 
-/* --- ゲーム開始前の引用＆ルート選択（index.html） --- */
+/* --- 4. ゲーム前引用＆ルート選択 --- */
 .pregame-quote-box {
   background-color: #fffaf0;
   border-left: 4px solid #df802e;
@@ -213,66 +275,66 @@ body {
   padding: 18px 22px;
   font-family: "Georgia", "Times New Roman", serif;
   font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.02rem;
+  line-height: 1.75;
   color: #040a0f;
   text-align: center;
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 740px;
+  margin: 0 auto 24px auto;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .select-heading {
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
   color: #040a0f;
 }
 
-/* --- カードコンポーネント（index.html） --- */
 .custom-card {
   background-color: #efc8e1;
   border: 1px solid #d6a5c4;
   border-radius: 12px;
   overflow: hidden;
   color: #040a0f;
-  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.25);
+  box-shadow: 0 8px 20px rgba(177, 66, 66, 0.2);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .custom-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(177, 66, 66, 0.38);
+  box-shadow: 0 12px 26px rgba(177, 66, 66, 0.32);
 }
 
 .visual-placeholder {
-  height: 160px;
+  height: 150px;
   display: flex;
   justify-content: center;
   align-items: center;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #ffffff;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .card-title {
   font-weight: bold;
-  font-size: 1.25rem;
-  margin-bottom: 12px;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
   color: #040a0f;
 }
 
 .card-text {
   color: #1a202c;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
 
 .btn-solid {
   display: inline-block;
   text-align: center;
-  padding: 12px 20px;
+  padding: 12px 18px;
   border-radius: 8px;
   font-weight: bold;
   text-decoration: none;
@@ -295,7 +357,7 @@ body {
   background-color: #fbe39c;
 }
 
-/* --- ゲーム画面（route-a.html / route-b.html） --- */
+/* --- 5. ゲーム画面（route-a.html / route-b.html） --- */
 .game-wrapper {
   display: flex;
   justify-content: center;
@@ -308,7 +370,7 @@ body {
 .game-container {
   background-color: #efc8e1;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.4);
+  box-shadow: 0 8px 24px rgba(177, 66, 66, 0.35);
   max-width: 600px;
   width: 100%;
   padding: 24px;
@@ -321,7 +383,7 @@ body {
   font-size: 0.9rem;
   color: #000000;
   margin-bottom: 16px;
-  border-bottom: 1px solid #e8f0e9;
+  border-bottom: 1px solid #fffaf0;
   padding-bottom: 8px;
 }
 
@@ -341,7 +403,6 @@ body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
-/* ルートごとのビジュアル背景色の差別化 */
 .visual-route-a {
   background: linear-gradient(135deg, #2fcdf4, #c5cdcf);
   color: #ffffff;
@@ -353,10 +414,11 @@ body {
 }
 
 .story-text {
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.03rem;
+  line-height: 1.75;
   min-height: 100px;
   margin-bottom: 20px;
+  color: #040a0f;
 }
 
 .ending-quote-box {
@@ -367,7 +429,7 @@ body {
   margin-bottom: 24px;
   font-family: "Georgia", "Times New Roman", serif;
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.75;
   color: #040a0f;
 }
@@ -390,18 +452,24 @@ body {
 
 .choice-btn:hover {
   background-color: #df802e;
+  color: #ffffff;
   transform: translateY(-1px);
+}
+
+.top-nav-row {
+  margin-bottom: 12px;
 }
 
 .back-link {
   display: inline-block;
   margin-top: 12px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: bold;
   color: #050505;
   text-decoration: none;
 }
 
 .back-link:hover {
   text-decoration: underline;
-  color: #ffffff;
+  color: #9c4221;
 }

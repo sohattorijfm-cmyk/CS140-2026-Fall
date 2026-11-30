@@ -18,6 +18,7 @@
     <div id="scene-visual" class="scene-visual visual-route-b">A Quiet Room</div>
     
     <div id="story-text" class="story-text"></div>
+    <div id="quote-container"></div>
     <div id="choices-container"></div>
 
     <a href="index.html" class="back-link">← Back to Route Selection</a>
@@ -49,6 +50,9 @@
       text: () => trustScore >= 3
         ? "[A New Light] Choosing to seek the truth for yourself turned quiet hesitation into lasting conviction. (Score: " + trustScore + ")"
         : "[A Moment to Pause] You couldn't take the step today, yet the seed planted in your heart quietly remains. (Score: " + trustScore + ")",
+      quote: () => trustScore >= 3
+        ? "“But behold, he did deliver them because they did humble themselves before him; and because they cried mightily unto him he did deliver them out of bondage; and thus doth the Lord work with his power in all cases among the children of men, extending the arm of mercy towards them that put their trust in him.”"
+        : "“If you seek truth, meaning, and a way to transform faith into action; if you are looking for a place of belonging: Come, join with us! If you are tempted to give up: Stay yet a little longer. There is room for you here.”",
       choices: [
         { text: "Play Route B again", next: "B_1", reset: true },
         { text: "Play the other perspective (Route A)", href: "route-a.html" }
@@ -63,6 +67,16 @@
 
     const textContent = typeof scene.text === "function" ? scene.text() : scene.text;
     document.getElementById("story-text").textContent = textContent;
+
+    const quoteContainer = document.getElementById("quote-container");
+    quoteContainer.innerHTML = "";
+    if (scene.quote) {
+      const quoteText = typeof scene.quote === "function" ? scene.quote() : scene.quote;
+      const quoteDiv = document.createElement("div");
+      quoteDiv.className = "ending-quote-box";
+      quoteDiv.textContent = quoteText;
+      quoteContainer.appendChild(quoteDiv);
+    }
 
     const choicesContainer = document.getElementById("choices-container");
     choicesContainer.innerHTML = "";

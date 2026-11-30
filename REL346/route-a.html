@@ -18,6 +18,7 @@
     <div id="scene-visual" class="scene-visual visual-route-a">1901: Port Town of Yokohama</div>
     
     <div id="story-text" class="story-text"></div>
+    <div id="quote-container"></div>
     <div id="choices-container"></div>
 
     <a href="index.html" class="back-link">← Back to Route Selection</a>
@@ -49,6 +50,9 @@
       text: () => trustScore >= 3 
         ? "[Good Fruit] Your patience and empathy opened the young man's heart, building a bridge of genuine trust. (Score: " + trustScore + ")"
         : "[Missed Connection] Your words were heard, yet hearts remained distant. You learned the importance of understanding another's culture first. (Score: " + trustScore + ")",
+      quote: () => trustScore >= 3
+        ? "“The standard of truth has been erected. No unhallowed hand can stop the work from progressing; persecutions may rage, mobs may combine, armies may assemble, calumny may defame, but the truth of God will go forth boldly, nobly, and independent till it has penetrated every continent, visited every clime, swept every country, and sounded in every ear, till the purposes of God shall be accomplished and the great Jehovah shall say the work is done.”"
+        : "“When you listen carefully to others, you understand them better. When they know that their thoughts and feelings are important to you, they are more likely to be receptive to your teachings, share personal experiences, and make commitments.”",
       choices: [
         { text: "Play Route A again", next: "A_1", reset: true },
         { text: "Play the other perspective (Route B)", href: "route-b.html" }
@@ -63,6 +67,16 @@
 
     const textContent = typeof scene.text === "function" ? scene.text() : scene.text;
     document.getElementById("story-text").textContent = textContent;
+
+    const quoteContainer = document.getElementById("quote-container");
+    quoteContainer.innerHTML = "";
+    if (scene.quote) {
+      const quoteText = typeof scene.quote === "function" ? scene.quote() : scene.quote;
+      const quoteDiv = document.createElement("div");
+      quoteDiv.className = "ending-quote-box";
+      quoteDiv.textContent = quoteText;
+      quoteContainer.appendChild(quoteDiv);
+    }
 
     const choicesContainer = document.getElementById("choices-container");
     choicesContainer.innerHTML = "";

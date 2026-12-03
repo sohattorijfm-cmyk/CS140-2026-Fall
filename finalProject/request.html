@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Request Form</title>
     <link rel="stylesheet" href="final.css">
 </head>
 <body>
@@ -11,6 +11,7 @@
         <h1>NINTENDO</h1>
         <h2>Putting smiles on the faces of everyone we touch</h2>
     </header>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="history.html">Products</a>
@@ -18,72 +19,75 @@
         <a href="game.html">Games</a>
         <a href="request.html">Request Form</a>
     </nav>
+
     <main>
-    <h2>Request Form</h2>
-    <form action="projectform.html" method="post">
-        <fieldset>
-            <legend>Customer Request</legend>
+        <h2>Request Form</h2>
 
-            <div class="form-row">
-                <label>
-                Name
-                <input type="text" name="firstname">
-                </label>
-            </div>
+        <form action="projectform.html" method="get">
+            <fieldset>
+                <legend>Customer Request</legend>
 
-            <div class="form-row">
-                <label>
-                    Phone Number
-                    <input type="tel" name="number" placeholder="">
-                </label>
-            </div>
+                <div class="form-row">
+                    <label>
+                        Name
+                        <input type="text" name="name" required>
+                    </label>
+                </div>
 
-            <div class="form-row">
-                <label>
-                    Email Adress
-                    <input type="email" name="number" placeholder="">
-                </label>
-            </div>
+                <div class="form-row">
+                    <label>
+                        Phone Number
+                        <input type="tel" name="phone" placeholder="808-555-0199">
+                    </label>
+                </div>
 
-            <div class="check-row">
-                <div class="spacer">Prefer Contact</div>
-                <ul>
-                    <li><label><input type="checkbox" name="contact" value="PhoneCall">Phone Call</label></li>
-                    <li><label><input type="checkbox" name="contact" value="Text">Text</label></li>
-                    <li><label><input type="checkbox" name="contact" value="Email">Email</label></li>
-                </ul>
-            </div>
+                <div class="form-row">
+                    <label>
+                        Email Address
+                        <input type="email" name="email" placeholder="example@email.com" required>
+                    </label>
+                </div>
 
-            <div class="form-row">
-                <label>
-                    Category of Issue
-                    <select name="foodorigin">
-                        <option value="blank">------</option>
-                        <option value="Screen">Screen</option>
-                        <option value="Card">Card reading</option>
-                        <option value="Joycon">Joycon</option>
-                        <option value="Output">Output</option>
-                        <option value="Input">Input</option>
-                        <option value="other">Other</option>
-                    </select>
-                </label>
-            </div>
+                <div class="check-row">
+                    <div class="spacer">Prefer Contact</div>
+                    <ul>
+                        <li><label><input type="checkbox" name="contact" value="PhoneCall">Phone Call</label></li>
+                        <li><label><input type="checkbox" name="contact" value="Text">Text</label></li>
+                        <li><label><input type="checkbox" name="contact" value="Email">Email</label></li>
+                    </ul>
+                </div>
 
-            <div class="form-row">
-                <label>
-                    Your issue Details
-                    <textarea name="comments" placeholder="Please write the detail of your request"></textarea>
-                </label>
-            </div>
+                <div class="form-row">
+                    <label>
+                        Category of Issue
+                        <select name="issue_category">
+                            <option value="">------</option>
+                            <option value="Screen">Screen</option>
+                            <option value="Card">Card reading</option>
+                            <option value="Joycon">Joycon</option>
+                            <option value="Output">Output</option>
+                            <option value="Input">Input</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </label>
+                </div>
 
-            <div class="form-row">
-                <input type="submit" value="Send">
-            </div>
-        </fieldset>
-    </form>
+                <div class="form-row">
+                    <label>
+                        Your Issue Details
+                        <textarea name="comments" rows="4" placeholder="Please write the detail of your request"></textarea>
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <input type="submit" value="Send">
+                </div>
+            </fieldset>
+        </form>
     </main>
+
     <footer>
-        <p>&copy;2026 So Hattori</p>
+        <p>&copy; 2026 So Hattori</p>
     </footer>
 </body>
 </html>

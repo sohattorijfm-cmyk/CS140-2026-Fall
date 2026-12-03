@@ -1,0 +1,194 @@
+body {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.indexmain {
+    background-color: red;
+    color: aliceblue;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    background-color: rgb(210, 210, 254);
+    justify-content: space-around;
+}
+
+.inline-image {
+  float: left;            
+  margin: 0 20px 10px 0;   
+  max-width: 320px;       
+}
+
+.inline-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.inline-image figcaption {
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.card {
+    border: 1px solid black;
+    border-radius: 10px;
+    width: 250px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+}
+
+.card h2 {
+    margin: 0;
+}
+
+.card a {
+    display: block;
+    padding: 10px;
+    background-color: rgb(210, 210, 254);
+    width: 60%;
+    margin-bottom: 0 auto 5px auto;
+    border-radius: 5px;
+    color: white;
+}
+
+fieldset {
+  background-color: rgb(212, 240, 112);
+  border: thin solid black;
+  box-shadow: 3px 3px 3px rgba(100,100,100,0.5);
+}
+
+.form-row input:not([type="submit"]) {
+  padding: 5px;
+  background-color: rgb(219, 253, 218);
+}
+
+.form-row input:focus {
+  background-color: rgb(255, 228, 228);
+}
+
+.form-row input[type="submit"] {
+  padding: 10px;
+  background-color: rgb(29, 175, 27);
+  color: white;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.countainer {
+    display: flex;
+    justify-content: space-between; /* または gap を使う */
+    gap: 20px;
+
+}
+
+.tablediv {
+   flex: 2;
+}
+
+#schedule {
+
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+
+#schedule tbody th, 
+#schedule thead th {
+    background-color: rgb(70, 70, 173);
+    color: white;
+}
+
+#schedule tbody tr:nth-child(even) {
+    background-color: rgb(89, 226, 148);
+}
+
+#schedule tbody tr td:last-child {
+    text-align: right;
+}
+
+.right {
+    text-align: end;
+}
+
+.sidebar {
+    flex: 1; 
+    background-color: #f48888;
+    padding: 15px;
+}
+
+h2 {
+    color: aliceblue;
+}
+
+
+@media ONLY screen AND (max-width: 680px){
+    .mainrow {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .sidebar{
+        width: 100%;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    .card{
+        width: 95%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        border-bottom: 1px solid white;
+        padding: 15px 10px;
+    }
+
+    nav a:hover{
+        text-decoration: underline;
+        background-color: white;
+        color: rgb(28, 29, 29);
+    }
+
+}
+
+@media print {
+    nav {
+        display: none;
+    }
+
+    .sidebar{
+        display: none;
+    }
+
+    body {
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+
+}
+
+
+

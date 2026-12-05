@@ -19,6 +19,10 @@ body {
     margin-bottom: 24px;
 }
 
+h2 {
+    border-bottom: 1px solid #ccc;
+}
+
 footer {
     margin-top: 32px;
     padding-top: 12px;
@@ -28,8 +32,18 @@ footer {
 /* ===== Navigation ===== */
 nav {
     display: flex;
-    background-color: rgb(210, 210, 254);
+    background-color: rgb(251, 171, 232);
     justify-content: space-around;
+}
+
+nav a {
+    color: rgb(255, 255, 255);
+}
+
+nav a.active {
+    font-weight: bold;
+    background-color: red;
+    color: white;
 }
 
 /* ===== Inline Images ===== */
@@ -48,6 +62,22 @@ nav {
 .inline-image figcaption {
     font-size: 0.9rem;
     margin-top: 5px;
+}
+
+/*video*/
+.video-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+}
+
+.video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 /* ===== Card Layout ===== */
@@ -141,24 +171,80 @@ figure.card {
 
 /* ===== Forms ===== */
 fieldset {
-    background-color: rgb(212, 240, 112);
-    border: thin solid black;
-    box-shadow: 3px 3px 3px rgba(100, 100, 100, 0.5);
+  background-color: rgb(246, 50, 50);
+  border: thin solid black;
+  box-shadow: 3px 3px 3px rgba(100,100,100,0.5);
 }
 
 .form-row input:not([type="submit"]) {
-    padding: 5px;
-    background-color: rgb(219, 253, 218);
+  padding: 5px;
+  background-color: rgb(240, 245, 240);
 }
 
 .form-row input:focus {
-    background-color: rgb(255, 228, 228);
+  background-color: rgb(255, 228, 228);
 }
 
 .form-row input[type="submit"] {
-    padding: 10px;
-    background-color: rgb(29, 175, 27);
-    color: white;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.284);
+  color: white;
+}
+
+.form-row,
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  margin: 10px 0;
+}
+
+.form-row > label,
+.check-row > .spacer {
+  flex: 0 0 150px;
+}
+
+.form-row input:not([type="submit"]),
+.form-row select,
+.form-row textarea {
+  flex: 1;
+  min-width: 0;
+  max-width: 350px;
+  box-sizing: border-box;
+}
+
+.check-row ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.form-row input[type="submit"] {
+  margin-left: 150px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .form-row,
+  .check-row {
+    flex-direction: column;
+  }
+
+  .form-row > label,
+  .check-row > .spacer {
+    flex: none;
+    margin-bottom: 4px;
+  }
+
+  .form-row input:not([type="submit"]),
+  .form-row select,
+  .form-row textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .form-row input[type="submit"] {
+    margin-left: 0;
+  }
 }
 
 /* ===== Table & Sidebar ===== */
@@ -170,6 +256,16 @@ fieldset {
 
 .tablediv {
     flex: 2;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
 }
 
 #schedule {
@@ -184,7 +280,7 @@ fieldset {
 }
 
 #schedule tbody tr:nth-child(even) {
-    background-color: rgb(89, 226, 148);
+    background-color: rgb(118, 217, 231);
 }
 
 #schedule tbody tr td:last-child {

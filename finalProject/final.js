@@ -7,19 +7,19 @@ document.getElementById('requestForm').addEventListener('submit', function (even
   const category = document.getElementById('category').value;
   const comments = document.getElementById('comments').value.trim();
 
-  // チェックされた連絡方法を配列にまとめる
+
   const contact = [];
   document.querySelectorAll('input[name="contact"]:checked').forEach(function (box) {
     contact.push(box.value);
   });
 
-  // 必須チェック
+
   if (!name || !email || !comments) {
     alert('Name, Email Address, and Your Issue Details cannot be blank.');
     return;
   }
 
-  // 電話番号は入力された場合だけ形式を確認 (例: 808-555-0199)
+
   if (phone && !/^\d{3}-\d{3}-\d{4}$/.test(phone)) {
     alert('Phone Number must look like 808-555-0199.');
     return;

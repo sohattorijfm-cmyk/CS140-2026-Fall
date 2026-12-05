@@ -53,6 +53,26 @@ nav a.active {
     max-width: 320px;
 }
 
+.image-text {
+    display: flex;
+    align-items: center;   
+    gap: 20px;
+}
+
+.middile-image {
+    flex: 0 0 320px;     
+}
+
+.middile-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.text {
+    flex: 1;               
+}
+
 .inline-image img {
     width: 100%;
     height: auto;
@@ -63,7 +83,17 @@ nav a.active {
     font-size: 0.9rem;
     margin-top: 5px;
 }
+@media (max-width: 600px) {
+    .image-text {
+        flex-direction: column;
+    }
 
+    .middile-image {
+        flex: none;
+        width: 100%;
+        max-width: 320px;
+    }
+}
 /*video*/
 .video-wrap {
     position: relative;
@@ -349,5 +379,55 @@ img {
     }
 }
 
+/* ===== Mobile fixes ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
+.tablediv {
+    min-width: 0;
+}
+
+.tablediv figure {
+    margin: 0;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+input, select, textarea {
+    font-size: 16px;
+}
+
+.form-row input[type="submit"] {
+    background-color: rgb(65, 65, 165);
+}
+
+@media (max-width: 680px) {
+    .inline-image {
+        float: none;
+        max-width: 100%;
+        margin: 0 auto 12px;
+    }
+
+    .card-container {
+        justify-content: center;
+    }
+
+    .card,
+    figure.card {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .video-wrap {
+        max-width: 100%;
+    }
+
+    #schedule th,
+    #schedule td {
+        padding: 6px;
+    }
+}
 
